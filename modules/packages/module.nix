@@ -139,6 +139,7 @@ let
       stress
       sysstat
       systemctl-tui
+      tcpdump
       tio
       tmux # This should be configured via the module instead
       traceroute
