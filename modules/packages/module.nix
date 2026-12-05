@@ -99,6 +99,7 @@ let
       killall
       ldns # drill
       libarchive
+      litecli
       lm_sensors
       lsof
       lz4
