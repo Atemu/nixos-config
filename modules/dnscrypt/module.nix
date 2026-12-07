@@ -34,8 +34,6 @@ in
           require_dnssec = true;
           require_nolog = true;
           require_nofilter = true;
-          lb_strategy = "p2";
-          lb_estimator = true;
 
           cache = false;
         };
