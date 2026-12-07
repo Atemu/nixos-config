@@ -1,7 +1,6 @@
 {
   config,
   lib,
-  pkgs,
   ...
 }:
 
@@ -28,17 +27,7 @@ in
         cache = false;
       };
 
-      configFile =
-        pkgs.runCommand "dnscrypt-proxy.toml"
-          {
-            json = builtins.toJSON config.services.dnscrypt-proxy.settings;
-            passAsFile = [ "json" ];
-          }
-          ''
-            ${pkgs.remarshal}/bin/toml2json ${pkgs.dnscrypt-proxy.src}/dnscrypt-proxy/example-dnscrypt-proxy.toml > example.json
-            ${pkgs.jq}/bin/jq --slurp add example.json $jsonPath > config.json # merges the two
-            ${pkgs.remarshal}/bin/json2toml < config.json > $out
-          '';
+      upstreamDefaults = true; # default
     };
   };
 }
