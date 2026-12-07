@@ -19,8 +19,6 @@ in
       description = "options to pass through to the regular services.${dnscrypt-proxy}";
       default = { };
     };
-
-    listen = lib.mkEnableOption "dnscrypt-proxy should listen on port 53";
   };
 
   config = lib.mkIf this.enable {
@@ -29,7 +27,7 @@ in
         enable = true;
 
         settings = {
-          listen_addresses = if this.listen then [ "0.0.0.0:53" ] else [ "127.0.0.1:53" ];
+          listen_addresses = [ "0.0.0.0:53" ];
           ipv6_servers = true;
           require_dnssec = true;
           require_nolog = true;
@@ -51,7 +49,5 @@ in
             '';
       } this.passthru
     );
-
-    networking.firewall.allowedUDPPorts = lib.mkIf this.listen [ 53 ];
-  };
+ };
 }
