@@ -22,6 +22,10 @@ in
     # build machine(s) you can ensure that builds only take place on your
     # local machine and/or the machines specified in this file.
     # machinesFile = ./machines.client-a;
+
+    specialArgs = {
+      inherit selectNixfile;
+    };
   };
 
   defaults =
