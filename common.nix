@@ -205,6 +205,9 @@ in
       # not have to muck with bzip2
       build-compress-log = false;
 
+      # I want this to be opt-in
+      allow-import-from-derivation = false;
+
       # Automatically enables signing of all built store paths
       secret-key-files = config.custom.secrets.store-path-signing.path;
       trusted-public-keys = [
