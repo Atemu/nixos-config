@@ -58,6 +58,9 @@ in
     };
 
     nix.settings.substituters = [ "http://ncro.localhost:${toString this.port}" ];
+    # handled by ncro
+    nix.settings.stalled-download-timeout = 9999999;
+
 
     services.harmonia.cache.enable = true;
     services.harmonia.cache.settings = {

@@ -190,8 +190,6 @@ in
       ];
       # Don't stop debugger on caught exceptions
       ignore-try = true;
-      # handled by ncro
-      stalled-download-timeout = 9999999;
       # I do not care.
       warn-dirty = false;
       # Builders should substitute from cache.nixos.org
