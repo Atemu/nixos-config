@@ -242,6 +242,21 @@ in
           ];
         };
 
+      # TODO commonise with rhine etc.
+      systemd.user.services.aw-server = mkHyprSessionService {
+        serviceConfig = {
+          ExecStart = lib.getExe pkgs.aw-server-rust;
+        };
+      };
+
+      systemd.user.services.aw-wayland = mkHyprSessionService {
+        serviceConfig = {
+          ExecStart = lib.getExe pkgs.aw-watcher-window-wayland;
+        };
+        after = [ "aw-server.service" ];
+        partOf = [ "aw-server.service" ];
+      };
+
       services.desktopManager.gnome.enable = this.tablet;
       environment.gnome.excludePackages = with pkgs; [
         orca
