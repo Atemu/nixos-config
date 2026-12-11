@@ -57,11 +57,11 @@ in
       };
     };
 
-    nix.settings.substituters = [ "http://ncro.localhost:${this.port}" ];
+    nix.settings.substituters = [ "http://ncro.localhost:${toString this.port}" ];
 
     services.harmonia.cache.enable = true;
     services.harmonia.cache.settings = {
-      bind = "[::]:${this.p2p-cache.port}";
+      bind = "[::]:${toString this.p2p-cache.port}";
     };
     # Advertise harmonia's "nix-serve" via avahi so ncro can discover it
     environment.etc."avahi/services/nix-serve.service".text = ''
@@ -71,7 +71,7 @@ in
         <name replace-wildcards="yes">nix-serve on %h</name>
         <service>
           <type>_nix-serve._tcp</type>
-          <port>${this.p2p-cache.port}</port>
+          <port>${toString this.p2p-cache.port}</port>
         </service>
       </service-group>
     '';
