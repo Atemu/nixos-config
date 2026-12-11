@@ -14,20 +14,6 @@
   custom.desktop.hypr.enable = true;
   custom.desktop.river.rhine.enable = true;
 
-  services.harmonia.cache.enable = true;
-  # Advertise nix-serve via avahi so ncro can discover it via mDNS.
-  environment.etc."avahi/services/nix-serve.service".text = ''
-    <?xml version="1.0" standalone='no'?>
-    <!DOCTYPE service-group SYSTEM "avahi-service.dtd">
-    <service-group>
-      <name replace-wildcards="yes">nix-serve on %h</name>
-      <service>
-        <type>_nix-serve._tcp</type>
-        <port>5000</port>
-      </service>
-    </service-group>
-  '';
-
   boot.initrd.systemd.enable = true;
 
   custom.dnscrypt.enable = true;
