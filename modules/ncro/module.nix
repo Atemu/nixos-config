@@ -17,7 +17,7 @@ in
       default = 28259;
     };
 
-    discovery.p2p-cache = {
+    p2p-cache = {
       enable = lib.mkEnableOption "harmonia for p2p caching" // lib.mkOption { default = true; };
       port = lib.mkOption {
         default = 28275;
@@ -48,13 +48,20 @@ in
           enabled = true;
           discovery_time = "5s";
         };
+
+        # TODO have other SOTERIA cache as upstream
+        # upstreams = [
+        # ];
       };
     };
 
     nix.settings.substituters = [ "http://ncro.localhost:${this.port}" ];
 
     services.harmonia.cache.enable = true;
-    # Advertise nix-serve via avahi so ncro can discover it via mDNS.
+    services.harmonia.cache.settings = {
+      bind = "[::]:${this.p2p-cache.port}";
+    };
+    # Advertise harmonia's "nix-serve" via avahi so ncro can discover it
     environment.etc."avahi/services/nix-serve.service".text = ''
       <?xml version="1.0" standalone='no'?>
       <!DOCTYPE service-group SYSTEM "avahi-service.dtd">
@@ -66,21 +73,5 @@ in
         </service>
       </service-group>
     '';
-
-    # services.harmonia.cache.enable = true;
-    # TODO firewall
-    # # services.nix-serve.port = 28275;
-    # # Advertise nix-serve via avahi so ncro can discover it via mDNS.
-    # environment.etc."avahi/services/nix-serve.service".text = ''
-    #   <?xml version="1.0" standalone='no'?>
-    #   <!DOCTYPE service-group SYSTEM "avahi-service.dtd">
-    #   <service-group>
-    #     <name replace-wildcards="yes">nix-serve on %h</name>
-    #     <service>
-    #       <type>_nix-serve._tcp</type>
-    #       <port>5000</port>
-    #     </service>
-    #   </service-group>
-    # '';
   };
 }
