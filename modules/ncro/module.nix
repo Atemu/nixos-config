@@ -1,15 +1,17 @@
 {
   config,
   lib,
-  ncro,
+  selectNixfile,
+  ...
 }:
 
 let
   this = config.custom.ncro;
+  ncro = selectNixfile "ncro";
 in
 {
   imports = [
-    ncro.nixosModules.default
+    (ncro + /nix/module.nix)
   ];
   options.custom.ncro = {
     enable = lib.mkEnableOption "ncro";
@@ -69,7 +71,7 @@ in
         <name replace-wildcards="yes">nix-serve on %h</name>
         <service>
           <type>_nix-serve._tcp</type>
-          <port>${this.discovery.p2p-cache.port}</port>
+          <port>${this.p2p-cache.port}</port>
         </service>
       </service-group>
     '';

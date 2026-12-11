@@ -30,6 +30,9 @@ else
       in
       import (nixpkgs + /nixos) {
         inherit configuration;
+        specialArgs = {
+          inherit selectNixfile;
+        };
       };
     nixosVmWithoutPackages =
       hostname: configuration:
