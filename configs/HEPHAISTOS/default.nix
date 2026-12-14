@@ -7,8 +7,6 @@
     ./storage.nix
 
     ../../hardware/B650.nix
-
-    /Users/atemu/Repos/ncro/nix/module.nix
   ];
 
   networking.hostName = "HEPHAISTOS";

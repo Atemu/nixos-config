@@ -62,6 +62,7 @@ in
     nix.settings.stalled-download-timeout = 9999999;
 
 
+    # TODO guard behind enable
     services.harmonia.cache.enable = true;
     services.harmonia.cache.settings = {
       bind = "[::]:${toString this.p2p-cache.port}";
@@ -78,5 +79,6 @@ in
         </service>
       </service-group>
     '';
+    networking.firewall.allowedTCPPorts = [ this.p2p-cache.port ];
   };
 }
