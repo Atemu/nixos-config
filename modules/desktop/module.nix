@@ -416,6 +416,7 @@ in
           Type = [
             "ether"
             "wlan"
+            "bluetooth"
           ];
         };
         networkConfig = {
