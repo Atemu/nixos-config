@@ -410,9 +410,13 @@ in
       networking.wireless.iwd.enable = true;
 
       systemd.network.enable = true;
-      systemd.network.networks.wifi = {
+      systemd.network.networks.client = {
+        # The network this device connects to as a "client".
         matchConfig = {
-          Type = "wlan";
+          Type = [
+            "ether"
+            "wlan"
+          ];
         };
         networkConfig = {
           DHCP = true;
