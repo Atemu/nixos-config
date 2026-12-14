@@ -60,6 +60,8 @@ in
     nix.settings.substituters = [ "http://ncro.localhost:${toString this.port}" ];
     # handled by ncro
     nix.settings.stalled-download-timeout = 9999999;
+    # FUCK OFFFFFFF. WHY TF WOULD YOU /PERSISTENTLY/ CACHE 404s FOR LIKE 1h‽‽‽
+    nix.settings.narinfo-cache-negative-ttl = 0;
 
 
     # TODO guard behind enable
