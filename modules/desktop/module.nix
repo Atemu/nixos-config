@@ -424,6 +424,7 @@ in
         };
       };
       networking.useDHCP = false; # I have it enabled explicitly in networkd
+      systemd.network.wait-online.anyInterface = true; # wait on any interface to be online rather than all
 
       # Connect to a Bluetooth PAN as provided by e.g. Android's "Bluetooth
       # tethering". Takes the BT device name as the template argument.
