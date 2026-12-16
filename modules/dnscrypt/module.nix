@@ -33,13 +33,11 @@ in
 
         cache = false;
 
-        # Freifunk München are chaos people and therefore unlikely to be
-        # motivated in doing something nasty in any way. Perf appears to be
-        # quite good too. Alternatives considered:
-        # `quad9-doh-ip{6,4}-port443-nofilter-pri`
+        # q9 resolves in ~3ms o.O doh.ffmuc.net resolves in ~16ms (not bad but
+        # q9 is just ..wow)
         server_names = [
-          "doh.ffmuc.net-v6"
-          "doh.ffmuc.net"
+          "quad9-doh-ip6-port443-nofilter-pri"
+          "quad9-doh-ip4-port443-nofilter-pri"
         ];
       };
 
