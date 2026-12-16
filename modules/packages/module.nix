@@ -59,6 +59,7 @@ let
       bc
       binutils # strings
       borgbackup
+      bottom
       btdu
       btop
       btrfs-progs
