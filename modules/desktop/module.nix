@@ -406,23 +406,24 @@ in
       programs.localsend.enable = true;
       programs.localsend.openFirewall = true;
 
-      networking.networkmanager.enable = true;
+      # Much faster and simpler to manage than wpa_supplicant
+      networking.wireless.iwd.enable = true;
 
-      networking.networkmanager.logLevel = "INFO"; # Prints useful info to journalctl
-      networking.networkmanager.wifi.macAddress = "stable"; # TODO what exactly does this mean?
-      networking.networkmanager.wifi.scanRandMacAddress = true; # default
-      networking.networkmanager.unmanaged = [
-        "docker0"
-        "virbr0"
-        "anbox0"
-      ];
-
-      # Just utterly broken. See
-      # https://github.com/NixOS/nixpkgs/issues/180175#issuecomment-1660635001
-      systemd.services.NetworkManager-wait-online.serviceConfig.ExecStart = [
-        "" # override
-        "${lib.getExe' pkgs.coreutils "true"}" # Stub
-      ];
+      systemd.network.enable = true;
+      systemd.network.networks.client = {
+        # The network this device connects to as a "client".
+        matchConfig = {
+          Type = [
+            "ether"
+            "wlan"
+            "bluetooth"
+          ];
+        };
+        networkConfig = {
+          DHCP = true;
+        };
+      };
+      networking.useDHCP = false; # I have it enabled explicitly in networkd
 
       services.emacs.enable = true;
       # Emacs likes to get itself stuck waiting on user input or some shit on the
