@@ -31,6 +31,7 @@ in
     custom.packages.enable = true;
     custom.overlays.enable = true;
     custom.bootloader.enable = true;
+    custom.ncro.enable = true;
 
     virtualisation.vmVariant = {
       custom.vm.enable = true;
