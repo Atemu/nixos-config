@@ -29,5 +29,8 @@ in
 
       upstreamDefaults = true; # default
     };
+
+    # Conflicts
+    services.resolved.enable = false;
   };
 }
