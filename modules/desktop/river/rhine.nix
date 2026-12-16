@@ -107,6 +107,12 @@ in
       };
     };
 
+    environment.systemPackages = [
+      (pkgs.runCommand "rhinectl" { } ''
+        install ${lib.getExe' pkgs.rhine "rhinectl"} -Dt $out/bin/
+      '')
+    ];
+
     systemd.user.services =
       this.session.services
       |> lib.mapAttrs (
