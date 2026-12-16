@@ -39,6 +39,8 @@ in
           "quad9-doh-ip6-port443-nofilter-pri"
           "quad9-doh-ip4-port443-nofilter-pri"
         ];
+
+        http3 = true;
       };
 
       upstreamDefaults = true; # default
