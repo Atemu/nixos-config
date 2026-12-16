@@ -425,6 +425,16 @@ in
       };
       networking.useDHCP = false; # I have it enabled explicitly in networkd
 
+      # Connect to a Bluetooth PAN as provided by e.g. Android's "Bluetooth
+      # tethering". Takes the BT device name as the template argument.
+      systemd.user.services."bt-pan@" = {
+        unitConfig.Description = "Bluetooth Personal Area Network device: %i";
+        serviceConfig = {
+          ExecStart = "${lib.getExe' pkgs.bluez-tools "bt-network"} --connect %i nap";
+          Slice = "session.slice";
+        };
+      };
+
       services.emacs.enable = true;
       # Emacs likes to get itself stuck waiting on user input or some shit on the
       # rather explicit (kill-emacs) command. Let's not tolerate that.
