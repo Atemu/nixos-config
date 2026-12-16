@@ -24,6 +24,13 @@ in
         require_nolog = true;
         require_nofilter = true;
 
+        # The default lb of wp2 appears to take the faster of two random servers
+        # from the entire list‽ On a long list with many slow servers, it's
+        # quite likely to hit two bad servers. How about no. Let's just take the
+        # first two.
+        lb_strategy = "p2";
+        lb_estimator = true;
+
         cache = false;
       };
 
