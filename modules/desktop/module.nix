@@ -410,7 +410,7 @@ in
       networking.wireless.iwd.enable = true;
 
       systemd.network.enable = true;
-      systemd.network.networks.client = {
+      systemd.network.networks."10-client" = {
         # The network this device connects to as a "client".
         matchConfig = {
           Type = [

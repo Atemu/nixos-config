@@ -116,6 +116,22 @@ in
     "podman0"
   ];
 
+  # Configure default metrics by link type
+  systemd.network.networks =
+    {
+      ether = 300;
+      wlan = 600;
+      bluetooth = 800;
+    }
+    |> lib.mapAttrs' (
+      type: RouteMetric:
+      lib.nameValuePair "80-link-metric-${type}" {
+        matchConfig.Type = [ type ];
+        dhcpV4Config = { inherit RouteMetric; };
+        ipv6AcceptRAConfig = { inherit RouteMetric; };
+      }
+    );
+
   # Stop log spam from my SOHO router's amazingly helpful port scanning
   networking.firewall.logRefusedConnections = false;
 
