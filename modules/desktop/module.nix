@@ -230,17 +230,15 @@ in
         ];
       };
 
-      systemd.user.services."i3bar-river" =
-        lib.mkIf this.hypr.enable
-        <| mkHyprSessionService {
-          serviceConfig = {
-            ExecStart = lib.getExe pkgs.i3bar-river;
-          };
-          path = with pkgs; [
-            i3status-rust
-            runtimeShellPackage # needs to exec sh
-          ];
+      systemd.user.services."i3bar-river" = mkHyprSessionService {
+        serviceConfig = {
+          ExecStart = lib.getExe pkgs.i3bar-river;
         };
+        path = with pkgs; [
+          i3status-rust
+          runtimeShellPackage # needs to exec sh
+        ];
+      };
 
       # TODO commonise with rhine etc.
       systemd.user.services.aw-server = mkHyprSessionService {
