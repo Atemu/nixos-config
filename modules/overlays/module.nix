@@ -83,6 +83,24 @@ in
           prev.ttf-bitstream-vera
         else
           prev.ttf_bitstream_vera;
+
+      xwayland-satellite = prev.xwayland-satellite.overrideAttrs (
+        {
+          patches ? [ ],
+          ...
+        }:
+        {
+          patches = patches ++ [
+            # Blurry fonts at the odd fractional scales I tend to use
+            # https://github.com/Supreeeme/xwayland-satellite/issues/479
+            # https://github.com/Supreeeme/xwayland-satellite/pull/540
+            (final.fetchpatch {
+              url = "https://github.com/Supreeeme/xwayland-satellite/compare/43e91dc6be074d1a88583082b2fcb0829ac36c16..ee6630bcc468b0ef385fa9bef1c6f3733faa2fd3.patch";
+              hash = "sha256-nREcxl5gGfLJIJMQnxH7oF7/Ikw5N+pjvg5+KBjNYtM=";
+            })
+          ];
+        }
+      );
     })
   ];
 }
