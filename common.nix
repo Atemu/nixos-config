@@ -257,8 +257,12 @@ in
 
   systemd.settings = systemd.common.settings;
   # Same for user
-  # TODO in 26.11, this is simply settings too
-  systemd.user.extraConfig = utils.systemdUtils.lib.settingsToSections systemd.common.settings;
+  systemd.user =
+    if lib.versionAtLeast lib.trivial.release "26.11" then
+      { settings = systemd.common.settings; }
+    else
+      { extraConfig = utils.systemdUtils.lib.settingsToSections systemd.common.settings; };
+
   # This overrides the default with 120s by default. Stop it.
   systemd.services."user@".serviceConfig.TimeoutStopSec =
     config.systemd.settings.Manager.DefaultTimeoutStopSec;

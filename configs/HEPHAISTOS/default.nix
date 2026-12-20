@@ -24,8 +24,6 @@
 
   services.desktopManager.plasma6.enable = true;
 
-  boot.initrd.systemd.enable = true;
-
   custom.replication.enable = true;
 
   # Scanner

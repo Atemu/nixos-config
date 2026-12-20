@@ -87,8 +87,7 @@ in
             --replace "/var/log/nginx/access.log" "/var/log/nginx/access-actual.log" \
 
           # volumes: section is borderline broken and I need to add my own
-          sed '/^volumes:/Q' $out/config/docker-compose.${this.reverseProxy}.yml > $out/docker-compose.yml
-          cat ${volumesYAML} >> $out/docker-compose.yml
+          ${lib.getExe pkgs.yq-go} '. *= load("${volumesYAML}")' $out/config/docker-compose.${this.reverseProxy}.yml > $out/docker-compose.yml
         '';
     };
   };

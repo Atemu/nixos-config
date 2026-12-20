@@ -45,6 +45,7 @@ let
       cyme-lsusb
     ]
     ++ (with this.lix.packages; [
+      colmena
       nix-direnv
       nix-init
       nixpkgs-review
@@ -64,7 +65,6 @@ let
       btop
       btrfs-progs
       cifs-utils
-      colmena
       complete-alias
       compsize
       cryptsetup
