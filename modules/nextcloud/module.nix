@@ -38,8 +38,11 @@ in
       hostName = ncDomain;
       https = true;
       config = {
-        adminpassFile = toString (pkgs.writeText "password" "none");
         dbtype = "pgsql";
+      }
+      // lib.optionalAttrs (lib.versionOlder lib.trivial.release "26.11") {
+        adminpassFile = toString (pkgs.writeText "password" "none");
+
       };
       database.createLocally = true;
       maxUploadSize = "0"; # Don't limit it.

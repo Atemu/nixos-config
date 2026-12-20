@@ -40,36 +40,6 @@
     easyeffects
   ];
 
-  # TODO abstract into module where you can specify which program to use
-  # internally
-  security.wrappers.powerlimit = {
-    owner = "root";
-    group = "root";
-    setuid = true;
-    # Cannot use writeShellApplication because bash drops privileges gained via
-    # SUID. Thanks a bunch. We need to use dash.
-    source = pkgs.writeTextFile {
-      name = "powerlimit";
-      text = ''
-        #!${lib.getExe pkgs.dash}
-
-        export PATH="${
-          lib.makeBinPath (
-            with pkgs;
-            [
-              coreutils
-              fw-ectool
-            ]
-          )
-        }"
-
-        ${lib.readFile ./powerlimit.sh}
-      '';
-      executable = true;
-    };
-    program = "pl";
-  };
-
   custom.swap.devices.primary = {
     partUUID = "097f36ea-d602-48c3-b732-5c176bdc0512";
   };

@@ -16,30 +16,26 @@ in
 
   config.nixpkgs.overlays = lib.mkIf this.enable [
     (final: prev: {
-      colmena =
-        if lib.versionAtLeast lib.trivial.version "24.11" then
-          (prev.colmena.override {
-            nix = config.custom.packages.lix.packages.lix;
-          }).overrideAttrs
-            (
-              {
-                postPatch ? "",
-                ...
-              }:
-              {
-                # https://github.com/zhaofengli/colmena/pull/268/
-                postPatch = postPatch + ''
-                  substituteInPlace src/command/repl.rs \
-                    --replace-fail "--experimental-features" "--extra-experimental-features"
-
-                  # Use nix3/ssh-ng for copies..
-                  substituteInPlace src/nix/host/ssh.rs \
-                    --replace-fail "use_nix3_copy: false," "use_nix3_copy: true,"
-                '';
-              }
-            )
-        else
-          prev.colmena;
+      colmena = prev.colmena.overrideAttrs (
+        {
+          postPatch ? "",
+          ...
+        }:
+        {
+          postPatch =
+            postPatch
+            # https://github.com/zhaofengli/colmena/pull/268/
+            + (lib.optionalString (lib.versionOlder lib.trivial.release "26.11") ''
+              substituteInPlace src/command/repl.rs \
+                --replace-fail "--experimental-features" "--extra-experimental-features"
+            '')
+            + ''
+              # Use nix3/ssh-ng for copies..
+              substituteInPlace src/nix/host/ssh.rs \
+                --replace-fail "use_nix3_copy: false," "use_nix3_copy: true,"
+            '';
+        }
+      );
 
       jetbrains =
         let
@@ -81,6 +77,12 @@ in
           ];
         }
       );
+
+      ttf-bitstream-vera =
+        if lib.versionAtLeast lib.trivial.release "26.11" then
+          prev.ttf-bitstream-vera
+        else
+          prev.ttf_bitstream_vera;
     })
   ];
 }

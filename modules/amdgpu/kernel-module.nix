@@ -3,6 +3,7 @@
   stdenv,
   kernel, # The kernel to patch
   patches ? [ ],
+  kernelModuleMakeFlags,
 }:
 
 stdenv.mkDerivation {
@@ -24,7 +25,7 @@ stdenv.mkDerivation {
     cp $BUILT_KERNEL/Module.symvers $BUILT_KERNEL/.config ${kernel.dev}/vmlinux ./
 
     make "-j$NIX_BUILD_CORES" modules_prepare
-    make "-j$NIX_BUILD_CORES" M=$modulePath modules
+    make "-j$NIX_BUILD_CORES" ${lib.escapeShellArgs kernelModuleMakeFlags} M=$modulePath modules
   '';
 
   installPhase = ''
@@ -33,6 +34,7 @@ stdenv.mkDerivation {
       XZ="xz -T$NIX_BUILD_CORES" \
       M="$modulePath" \
       INSTALL_MOD_STRIP=1 \
+      ${lib.escapeShellArgs kernelModuleMakeFlags} \
       modules_install
   '';
 
