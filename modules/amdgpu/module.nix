@@ -46,8 +46,7 @@ in
 
   config = {
     boot.extraModulePackages = lib.mkIf (this.kernelModule.patches != [ ]) [
-      (pkgs.callPackage ./kernel-module.nix {
-        inherit (config.boot.kernelPackages) kernel;
+      (config.boot.kernelPackages.callPackage ./kernel-module.nix {
         inherit (this.kernelModule) patches;
       })
     ];
